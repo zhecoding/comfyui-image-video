@@ -1,0 +1,19 @@
+{
+  "title": "首尾帧视频",
+  "description": "给开头和结尾两张图，生成中间的视频",
+  "workflow": "workflows/frames-to-video.json",
+  "models": [
+    "wan-common-umt5-fp8",
+    "wan-common-vae",
+    "wan-common-clip-vision-h",
+    "smoothmix-wan22-i2v-high",
+    "smoothmix-wan22-i2v-low"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "layer-style",
+    "essentials",
+    "video-helper-suite",
+    "rgthree"
+  ]
+}

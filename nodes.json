@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "kj-nodes",
+      "repo": "https://github.com/Kijai/ComfyUI-KJNodes.git",
+      "commit": "e8e88f7c88e3f6205b122f5de87e69a09fbce5ac",
+      "directory": "ComfyUI-KJNodes",
+      "provides": ["comfyui-kjnodes"]
+    },
+    {
+      "id": "layer-style",
+      "repo": "https://github.com/chflame163/ComfyUI_LayerStyle.git",
+      "commit": "557d882e184c7b702208cc7805659b10dfa06c59",
+      "directory": "ComfyUI_LayerStyle",
+      "provides": ["comfyui_layerstyle"]
+    },
+    {
+      "id": "essentials",
+      "repo": "https://github.com/cubiq/ComfyUI_essentials.git",
+      "commit": "9d9f4bedfc9f0321c19faf71855e228c93bd0dc9",
+      "directory": "ComfyUI_essentials",
+      "provides": ["comfyui_essentials"]
+    },
+    {
+      "id": "rgthree",
+      "repo": "https://github.com/rgthree/rgthree-comfy.git",
+      "commit": "35c9f1e186603ba312d3b15350e89aa50b860ee6",
+      "directory": "rgthree-comfy",
+      "provides": ["rgthree/rgthree-comfy", "rgthree-comfy"]
+    },
+    {
+      "id": "video-helper-suite",
+      "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git",
+      "commit": "115de7a9d9e34410cffb9ecfd268e993b11a50fb",
+      "directory": "ComfyUI-VideoHelperSuite",
+      "provides": ["comfyui-videohelpersuite"]
+    },
+    {
+      "id": "controlnet-aux",
+      "repo": "https://github.com/Fannovel16/comfyui_controlnet_aux.git",
+      "commit": "59b1fc411ede8623b2997855b8018f0b3b6cf49f",
+      "directory": "comfyui_controlnet_aux",
+      "provides": ["comfyui_controlnet_aux"]
+    },
+    {
+      "id": "comfyroll",
+      "repo": "https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes.git",
+      "commit": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+      "directory": "ComfyUI_Comfyroll_CustomNodes",
+      "provides": ["comfyroll"]
+    },
+    {
+      "id": "wan-animate-preprocess",
+      "repo": "https://github.com/kijai/ComfyUI-WanAnimatePreprocess.git",
+      "commit": "0e0b6a2a555625acf4d4aefb780e27d06937132f",
+      "directory": "ComfyUI-WanAnimatePreprocess",
+      "provides": ["ComfyUI-WanAnimatePreprocess"]
+    },
+    {
+      "id": "custom-scripts",
+      "repo": "https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git",
+      "commit": "609f3afaa74b2f88ef9ce8d939626065e3247469",
+      "directory": "ComfyUI-Custom-Scripts",
+      "provides": ["comfyui-custom-scripts"]
+    },
+    {
+      "id": "memory-cleanup",
+      "repo": "https://github.com/LAOGOU-666/Comfyui-Memory_Cleanup.git",
+      "commit": "58de13a6090e04408e343501ff8902c034d9f518",
+      "directory": "Comfyui-Memory_Cleanup",
+      "provides": ["comfyui_memory_cleanup"]
+    },
+    {
+      "id": "easy-sam3",
+      "repo": "https://github.com/yolain/ComfyUI-Easy-Sam3.git",
+      "commit": "88fe578a1a5e03d95281197303d5d3a73fd5a089",
+      "directory": "ComfyUI-Easy-Sam3",
+      "provides": ["comfyui-easy-sam3"]
+    }
+  ]
+}

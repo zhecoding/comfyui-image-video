@@ -1,0 +1,22 @@
+{
+  "title": "姿势视角控制",
+  "description": "让图里的人换姿势、换视角、换下一个场景",
+  "workflow": "workflows/image-control.json",
+  "models": [
+    "qwen-edit-2509-fp8",
+    "qwen25-vl-7b",
+    "qwen-image-vae",
+    "qwen-edit-lightning-4step",
+    "qwen-edit-multiple-angles",
+    "qwen-next-scene-v2",
+    "wanpre-vitpose-l-wholebody",
+    "wanpre-yolov10m",
+    "dwpose-yolo-nas-m-fp16",
+    "dwpose-ucoco-onnx"
+  ],
+  "nodes": [
+    "layer-style",
+    "controlnet-aux",
+    "wan-animate-preprocess"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "视频人物替换",
+  "description": "把视频里的人去除、换成别人，或模仿动作",
+  "workflow": "workflows/video-animate.json",
+  "models": [
+    "wan-common-umt5-fp8",
+    "wan-common-vae",
+    "wan-common-clip-vision-h",
+    "wananimate-core-fp8-v2-historical",
+    "wananimate-relight-fp16",
+    "wananimate-lightx2v-rank256",
+    "dwpose-yolox-l-torchscript",
+    "dwpose-ucoco-bs5-torchscript",
+    "sam3-fp16",
+    "segformer-b2-clothes",
+    "vitmatte-small-composition"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "layer-style",
+    "video-helper-suite",
+    "controlnet-aux",
+    "easy-sam3",
+    "rgthree"
+  ]
+}

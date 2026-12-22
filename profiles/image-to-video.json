@@ -1,0 +1,19 @@
+{
+  "title": "图生视频",
+  "description": "让一张图动起来",
+  "workflow": "workflows/image-to-video.json",
+  "models": [
+    "wan-common-umt5-fp8",
+    "wan-common-vae",
+    "wan-common-clip-vision-h",
+    "smoothmix-wan22-i2v-high",
+    "smoothmix-wan22-i2v-low"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "layer-style",
+    "essentials",
+    "video-helper-suite",
+    "rgthree"
+  ]
+}

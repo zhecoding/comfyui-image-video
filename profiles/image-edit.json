@@ -1,0 +1,18 @@
+{
+  "title": "图片编辑",
+  "description": "改一张图，或把 2～3 张图里的人、物、场景合到一起",
+  "workflow": "workflows/image-edit.json",
+  "models": [
+    "qwen-rapid-aio-v18",
+    "qwen-edit-f2p",
+    "qwen25-vl-7b"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "layer-style",
+    "rgthree",
+    "comfyroll",
+    "custom-scripts",
+    "memory-cleanup"
+  ]
+}
