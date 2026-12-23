@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "packages": [
+    {
+      "id": "sageattention",
+      "version": "2.2.0",
+      "size": 33942269,
+      "sha256": "6ca00ace78ad14dc57432d318cf9df63ca61e387cc8a1381c78e27aa015d71c3",
+      "source": {"repo": "beycanai/sageattention-wheels", "revision": "2544460576570b1e4971eefc3e44590de7c7a3dc", "file": "cp312/sageattention-2.2.0+cu130torch2.10-cp312-cp312-linux_x86_64.whl"}
+    }
+  ]
+}

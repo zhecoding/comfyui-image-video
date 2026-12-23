@@ -1,0 +1,26 @@
+{
+  "title": "H3 多图生视频",
+  "description": "人物、场景、道具各给一张图，合成一段有声视频",
+  "workflow": "workflows/h3-multi-image.json",
+  "comfyui": "0.44",
+  "models": [
+    "minimax-h3-fl2va-int8",
+    "minimax-h3-text-nvfp4",
+    "minimax-h3-video-vae",
+    "minimax-h3-audio-vae",
+    "minimax-h3-turbo-4steps"
+  ],
+  "optional_models": [
+    "MysticXXX_MMH3-V1.safetensors"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "video-helper-suite",
+    "memory-cleanup",
+    "h3-audio-t8",
+    "goohai-tools"
+  ],
+  "packages": [
+    "sageattention"
+  ]
+}

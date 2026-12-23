@@ -12,17 +12,15 @@ mkdir -p "$INSTALL_DIR"
 curl -fsSL --retry 3 "$ARCHIVE_URL" | tar -xz -C "$INSTALL_DIR" --strip-components=1
 
 if [[ $# -eq 0 ]]; then
-  mapfile -t names < <(cd "$INSTALL_DIR/profiles" && printf '%s\n' *.json | sed 's/\.json$//' | sort)
+  # Only the workflows that fit this machine's ComfyUI version are listed.
+  listing="$(PYTHONIOENCODING=utf-8 python3 "$INSTALL_DIR/install.py" --list)"
+  names=()
   echo
   echo "要装哪些工作流？"
-  for index in "${!names[@]}"; do
-    label="$(PYTHONIOENCODING=utf-8 python3 -c '
-import json, sys
-profile = json.load(open(sys.argv[1], encoding="utf-8"))
-print(profile["title"] + "：" + profile["description"])
-' "$INSTALL_DIR/profiles/${names[$index]}.json")"
-    echo "  $((index + 1)). $label"
-  done
+  while IFS=$'\t' read -r name label; do
+    names+=("$name")
+    echo "  ${#names[@]}. $label"
+  done <<< "$listing"
   read -r -p "输入编号，多个用空格隔开，然后按回车：" -a choices
   selected=()
   for choice in "${choices[@]}"; do

@@ -1,0 +1,15 @@
+{
+  "title": "人物三视图",
+  "description": "一张人物图变成正面、侧面、背面和脸部特写，也能改图",
+  "workflow": "workflows/three-view.json",
+  "comfyui": "0.44",
+  "models": [
+    "qwen-image-21-int8",
+    "qwen3-vl-8b",
+    "qwen-image-21-vae"
+  ],
+  "nodes": [
+    "comfyroll",
+    "memory-cleanup"
+  ]
+}

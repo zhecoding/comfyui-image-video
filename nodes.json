@@ -48,7 +48,7 @@
       "repo": "https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes.git",
       "commit": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
       "directory": "ComfyUI_Comfyroll_CustomNodes",
-      "provides": ["comfyroll"]
+      "provides": ["comfyroll", "ComfyUI_Comfyroll_CustomNodes"]
     },
     {
       "id": "wan-animate-preprocess",
@@ -77,6 +77,58 @@
       "commit": "88fe578a1a5e03d95281197303d5d3a73fd5a089",
       "directory": "ComfyUI-Easy-Sam3",
       "provides": ["comfyui-easy-sam3"]
+    },
+    {
+      "id": "h3-turbo",
+      "repo": "https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo.git",
+      "commit": "4274783a23afcfdbea3b4876cb79effd6c510785",
+      "directory": "ComfyUI-MiniMax-H3-Turbo",
+      "provides": ["comfyui-minimax-h3-turbo"]
+    },
+    {
+      "id": "vrgamedevgirl",
+      "repo": "https://github.com/vrgamegirl19/comfyui-vrgamedevgirl.git",
+      "commit": "60c65b5433dc7d59c9882e0aed406569a25505c9",
+      "directory": "comfyui-vrgamedevgirl",
+      "provides": ["comfyui-vrgamedevgirl"],
+      "requires": ["h3-turbo"],
+      "skip_requirements": true
+    },
+    {
+      "id": "h3-block-cache",
+      "repo": "https://github.com/T8mars/comfyui-minimax-h3-blockcache-T8.git",
+      "commit": "36336dcee1ecb49a5ee98426456aeb353c8535bd",
+      "directory": "comfyui-minimax-h3-blockcache-T8",
+      "provides": ["T8mars/comfyui-minimax-h3-blockcache-T8"]
+    },
+    {
+      "id": "h3-audio-t8",
+      "repo": "https://github.com/T8mars/comfyui-minimax-h3-audio-T8.git",
+      "commit": "3a23f333537d9a715aad7ce79af8d9ec891d9ad8",
+      "directory": "comfyui-minimax-h3-audio-T8",
+      "provides": ["T8mars/comfyui-minimax-h3-audio-T8", "minimax-h3-audio-t8"]
+    },
+    {
+      "id": "reserved-vram",
+      "repo": "https://github.com/Windecay/ComfyUI-ReservedVRAM.git",
+      "commit": "367a100a26d0839203d5875aed9b340ca3c249ea",
+      "directory": "ComfyUI-ReservedVRAM",
+      "provides": ["reservedvram"]
+    },
+    {
+      "id": "uni-block-swap",
+      "repo": "https://github.com/smthemex/ComfyUI_UniBlockSwap.git",
+      "commit": "a019e82c45185beb5f3a2273a6b47b9f88e001b9",
+      "directory": "ComfyUI_UniBlockSwap",
+      "provides": ["uniblockswap"]
+    },
+    {
+      "id": "goohai-tools",
+      "repo": "https://github.com/goohai/Goohaitools-comfyui.git",
+      "commit": "0adde095a02b39f9aedb4fa2e1c2514cbda4247c",
+      "directory": "Goohaitools-comfyui",
+      "provides": ["goohai/Goohaitools-comfyui"],
+      "skip_requirements": true
     }
   ]
 }

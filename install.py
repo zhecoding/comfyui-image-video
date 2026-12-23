@@ -15,11 +15,13 @@ import filecmp
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 import threading
 import time
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -71,6 +73,36 @@ def find_comfy_python() -> Path:
         # Do not resolve symlinks: that could leave the virtual environment.
         return path.absolute()
     raise SystemExit(f"ComfyUI's Python was not found at {path}. Set COMFY_PYTHON=/path/to/python")
+
+
+def comfyui_version(comfy: Path) -> str:
+    """Return the ComfyUI release as "major.minor", or an empty string when unknown."""
+    try:
+        text = (comfy / "comfyui_version.py").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    match = re.search(r"__version__\s*=\s*[\"'](\d+\.\d+)", text)
+    return match.group(1) if match else ""
+
+
+def list_profiles(available: dict[str, dict]):
+    """Print the profiles that fit this machine's ComfyUI as "name<TAB>label" for the menu."""
+    version = comfyui_version(find_comfyui())
+    matching = {name for name, profile in available.items() if profile.get("comfyui") == version}
+    for name, profile in available.items():
+        if name in matching or (not matching and "comfyui" not in profile):
+            print(f"{name}\t{profile['title']}：{profile['description']}")
+
+
+def check_comfyui_version(profiles: list[dict], comfy: Path):
+    version = comfyui_version(comfy)
+    for profile in profiles:
+        required = profile.get("comfyui")
+        if required and required != version:
+            raise SystemExit(
+                f"“{profile['title']}”需要 ComfyUI {required}，这台机器是 {version or '未知版本'}。"
+                "请删除这台机器，用 README 里对应的模板重新租一台。"
+            )
 
 
 def sha256(path: Path) -> str:
@@ -261,6 +293,8 @@ def write_constraints(python: Path) -> Path:
 def install_requirements(nodes: list[dict], comfy: Path, python: Path):
     pending = []
     for node in nodes:
+        if node.get("skip_requirements"):
+            continue  # The nodes we use work without the package's heavy optional dependencies.
         folder = comfy / "custom_nodes" / node["directory"]
         marker = folder / ".installed-requirements.json"
         expected = {"commit": node["commit"], "python": str(python)}
@@ -283,6 +317,26 @@ def install_requirements(nodes: list[dict], comfy: Path, python: Path):
         write_json(marker, expected)
 
 
+def install_package(package: dict, python: Path):
+    """Install a prebuilt wheel that replaces the version shipped with the image."""
+    name = package["id"]
+    # The wheel must match the image's Python, torch, and CUDA, so import it to be sure it loads.
+    check = (
+        f"import torch, {name}, importlib.metadata as m; "
+        f"assert m.version('{name}').split('+')[0] == '{package['version']}'"
+    )
+    if subprocess.run([str(python), "-c", check], capture_output=True).returncode == 0:
+        print(f"[EXISTS] {name} {package['version']}", flush=True)
+        return
+    source = package["source"]
+    url = f"https://huggingface.co/{source['repo']}/resolve/{source['revision']}/{urllib.parse.quote(source['file'])}"
+    run([
+        python, "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "--force-reinstall",
+        "--timeout", "300", "--retries", "10", f"{url}#sha256={package['sha256']}",
+    ])
+    run([python, "-c", check])
+
+
 def copy_workflow(profile: dict, comfy: Path):
     source = ROOT / profile["workflow"]
     target = comfy / "user/default/workflows" / f"{profile['title']}.json"
@@ -303,10 +357,15 @@ def check_gpu(python: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profiles", nargs="+", metavar="PROFILE")
+    parser.add_argument("profiles", nargs="*", metavar="PROFILE")
+    parser.add_argument("--list", action="store_true", help="list the profiles that fit this machine and exit")
     args = parser.parse_args()
 
     available = {path.stem: load_json(path) for path in sorted((ROOT / "profiles").glob("*.json"))}
+    if args.list:
+        return list_profiles(available)
+    if not args.profiles:
+        parser.error("at least one PROFILE is required")
     unknown = sorted(set(args.profiles) - available.keys())
     if unknown:
         raise SystemExit(f"Unknown profiles: {', '.join(unknown)}. Available: {', '.join(available)}")
@@ -315,9 +374,12 @@ def main():
     nodes = {node["id"]: node for node in load_json(ROOT / "nodes.json")["nodes"]}
     wanted_models = [models[key] for key in dict.fromkeys(x for p in selected for x in p["models"])]
     wanted_nodes = [nodes[key] for key in dict.fromkeys(x for p in selected for x in p["nodes"])]
+    packages = {package["id"]: package for package in load_json(ROOT / "packages.json")["packages"]}
+    wanted_packages = [packages[key] for key in dict.fromkeys(x for p in selected for x in p.get("packages", []))]
 
     comfy, python = find_comfyui(), find_comfy_python()
     print(f"ComfyUI: {comfy}\nPython:  {python}", flush=True)
+    check_comfyui_version(selected, comfy)
     model_files = [asset for asset in wanted_models if asset["source"]["kind"] == "huggingface"]
     for asset in model_files:
         # Xet cannot resume a partial file, so leftovers of an interrupted run only waste disk space.
@@ -334,6 +396,8 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(MODEL_JOBS) as pool:
         downloads = [pool.submit(install_asset, asset, comfy) for asset in wanted_models]
         install_requirements(wanted_nodes, comfy, python)
+        for package in wanted_packages:
+            install_package(package, python)
         for download in concurrent.futures.as_completed(downloads):
             download.result()
     stop_progress.set()

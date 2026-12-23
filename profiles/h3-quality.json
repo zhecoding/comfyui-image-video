@@ -1,0 +1,25 @@
+{
+  "title": "H3 质量版",
+  "description": "用途同加速版，画质优先、更慢，最长 15 秒",
+  "workflow": "workflows/h3-quality.json",
+  "comfyui": "0.44",
+  "models": [
+    "minimax-h3-ref2va-int8",
+    "minimax-h3-text-int8",
+    "minimax-h3-video-vae",
+    "minimax-h3-audio-vae",
+    "minimax-h3-turbo-v4"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "video-helper-suite",
+    "h3-turbo",
+    "vrgamedevgirl",
+    "h3-audio-t8",
+    "reserved-vram",
+    "uni-block-swap"
+  ],
+  "packages": [
+    "sageattention"
+  ]
+}

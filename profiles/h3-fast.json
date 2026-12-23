@@ -1,0 +1,24 @@
+{
+  "title": "H3 加速版",
+  "description": "让图里的人照着参考视频动，或只用图生成有声视频；速度较快",
+  "workflow": "workflows/h3-fast.json",
+  "comfyui": "0.44",
+  "models": [
+    "minimax-h3-ref2va-int8",
+    "minimax-h3-text-heretic-int8",
+    "minimax-h3-video-vae",
+    "minimax-h3-audio-vae",
+    "minimax-h3-turbo-v4"
+  ],
+  "nodes": [
+    "kj-nodes",
+    "video-helper-suite",
+    "h3-turbo",
+    "vrgamedevgirl",
+    "h3-block-cache",
+    "reserved-vram"
+  ],
+  "packages": [
+    "sageattention"
+  ]
+}
