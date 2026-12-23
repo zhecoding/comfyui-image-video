@@ -3,7 +3,7 @@
 # Without arguments it shows a menu. Profile names can be passed instead.
 set -Eeuo pipefail
 
-ARCHIVE_URL="https://github.com/zhecoding/comfyui/archive/refs/heads/main.tar.gz"
+ARCHIVE_URL="https://github.com/zhecoding/comfyui-image-video/archive/refs/heads/main.tar.gz"
 INSTALL_DIR="/opt/comfy-cloud"
 
 echo "正在获取安装程序……"
