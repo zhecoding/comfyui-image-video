@@ -2,7 +2,7 @@
   "id": "fed4f7a2-322a-45c8-a129-99c54f4bb976",
   "revision": 0,
   "last_node_id": 35,
-  "last_link_id": 33,
+  "last_link_id": 35,
   "nodes": [
     {
       "id": 1,
@@ -1631,7 +1631,7 @@
           "name": "ref_images.ref_image_1",
           "shape": 7,
           "type": "IMAGE",
-          "link": null
+          "link": 34
         },
         {
           "label": "ref_videos.ref_video_0",
@@ -1711,6 +1711,22 @@
           "label": "ref_video_1",
           "localized_name": "ref_videos.ref_video_1",
           "name": "ref_videos.ref_video_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_image_2",
+          "localized_name": "ref_images.ref_image_2",
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 35
+        },
+        {
+          "label": "ref_image_3",
+          "localized_name": "ref_images.ref_image_3",
+          "name": "ref_images.ref_image_3",
           "shape": 7,
           "type": "IMAGE",
           "link": null
@@ -2200,7 +2216,7 @@
       ],
       "flags": {},
       "order": 10,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "label": "image",
@@ -2229,7 +2245,9 @@
           "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            34
+          ]
         },
         {
           "label": "遮罩",
@@ -2271,7 +2289,7 @@
       ],
       "flags": {},
       "order": 12,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "label": "image",
@@ -2300,7 +2318,9 @@
           "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            35
+          ]
         },
         {
           "label": "遮罩",
@@ -2766,6 +2786,22 @@
       0,
       27,
       5,
+      "IMAGE"
+    ],
+    [
+      34,
+      25,
+      0,
+      27,
+      4,
+      "IMAGE"
+    ],
+    [
+      35,
+      28,
+      0,
+      27,
+      14,
       "IMAGE"
     ]
   ],
